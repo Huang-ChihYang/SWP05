@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101724">
+<title>排球接發王｜SWP05 網頁小遊戲</title>
+<style>
+:root{--bg:#101724;--panel:#1a2435;--panel2:#212e41;--line:#334155;--white:#f7f9fc;--muted:#aab8cb;--lime:#c9fa64;--orange:#ffba82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#222e43 0%,#101724 55%);color:var(--white);font-family:system-ui,-apple-system,"Microsoft JhengHei",sans-serif;min-height:100vh}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.shell{max-width:1050px;margin:auto;padding:22px 24px 35px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#152118;font-size:24px;box-shadow:0 5px 24px #bafa4422}.brand strong{display:block;font-size:20px;letter-spacing:.05em}.brand span{color:var(--muted);font-size:13px;letter-spacing:.1em}.difficulty{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px}.difficulty select{border:1px solid var(--line);border-radius:9px;color:var(--white);background:var(--panel);padding:9px 13px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.hero h1{margin:0;font-size:clamp(29px,5vw,43px);letter-spacing:-.04em;line-height:1.15}.hero p{margin:8px 0 0;color:var(--muted);font-size:15px}.hero .time-mode{font-size:13px;color:var(--lime);background:#27382e;border:1px solid #435a37;border-radius:99px;padding:8px 12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px}.stat{background:var(--panel);border:1px solid var(--line);padding:12px 15px;border-radius:12px;min-width:0}.stat span{display:block;color:var(--muted);font-size:12px;letter-spacing:.06em;margin-bottom:4px}.stat strong{font-size:clamp(23px,4vw,31px);font-variant-numeric:tabular-nums;line-height:1.1}.stat.accent strong{color:var(--lime)}.time-progress{height:4px;background:#354358;border-radius:12px;overflow:hidden;margin-top:8px}.time-progress i{display:block;height:100%;width:100%;background:var(--lime);transition:width .1s linear}
+.game{position:relative;border:1px solid #536277;border-radius:18px;overflow:hidden;background:#121c27;box-shadow:0 18px 50px #080c1680}.game canvas{display:block;width:100%;height:auto;aspect-ratio:900/460;touch-action:manipulation}.stage-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#111a28b8;backdrop-filter:blur(3px);padding:14px}.stage-overlay[hidden]{display:none}.overlay-card{width:min(400px,100%);text-align:center;padding:20px;border-radius:18px;background:#192537f2;border:1px solid #536277;box-shadow:0 12px 40px #0004}.overlay-icon{font-size:35px;display:inline-block;line-height:1;margin-bottom:8px}.overlay-card h2{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}.overlay-card p{font-size:14px;line-height:1.6;color:#c2cddd;margin:0 auto 15px;max-width:31em}.button{border:none;border-radius:10px;font-weight:800;padding:12px 24px;color:#172315;background:var(--lime);transition:transform .12s,filter .12s}.button:hover{filter:brightness(1.09)}.button:active{transform:translateY(1px)}.overlay-card .button{width:100%;max-width:240px}.result{display:flex;justify-content:center;gap:18px;margin:0 0 13px}.result[hidden]{display:none}.result div{display:grid;gap:3px}.result span{font-size:12px;color:var(--muted)}.result b{font-size:22px;color:var(--lime)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.lane{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #45546b;background:#263247;border-radius:12px;color:var(--white);padding:13px 8px;font-weight:700;touch-action:manipulation}.lane:active,.lane.pressed{background:var(--lime);color:#142015;border-color:var(--lime)}.lane:disabled{opacity:.5;cursor:not-allowed}.key{font-family:monospace;font-size:12px;padding:3px 6px;border:1px solid currentColor;border-radius:5px;opacity:.8}.bottom{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.hint{color:var(--muted);font-size:13px;line-height:1.65}.secondary{background:transparent;border:1px solid #47586e;border-radius:10px;color:var(--white);padding:9px 16px;white-space:nowrap}.secondary:hover{background:var(--panel2)}.footer{margin-top:17px;border-top:1px solid #303c4f;padding-top:13px;color:#8e9db3;font-size:12px;display:flex;justify-content:space-between;gap:10px}.feedback{min-height:20px;color:var(--lime);font-weight:800;font-size:14px;text-align:center;margin:8px 0 0}
+@media(max-width:600px){.shell{padding:14px 12px 24px}.top{margin-bottom:16px}.brand strong{font-size:17px}.brand span{font-size:11px}.mark{width:36px;height:36px}.difficulty{font-size:12px;gap:5px}.difficulty select{padding:7px}.hero{align-items:flex-start}.hero p{font-size:13px}.hero .time-mode{font-size:11px;padding:6px 8px}.stats{gap:5px}.stat{padding:10px 7px}.stat span{font-size:11px}.stat strong{font-size:23px}.game canvas{aspect-ratio:900/550;object-fit:fill}.stage-overlay{padding:8px}.overlay-card{padding:11px 13px}.overlay-icon{display:none}.overlay-card h2{font-size:21px;margin-bottom:4px}.overlay-card p{font-size:12px;margin-bottom:8px}.overlay-card .button{padding:8px 12px}.result{gap:12px;margin-bottom:7px}.result b{font-size:18px}.controls{gap:5px;margin-top:9px}.lane{font-size:14px;padding:11px 3px;gap:5px}.key{font-size:10px;padding:3px 4px}.bottom{margin-top:12px}.hint{font-size:12px}.footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+  <div class="brand"><div class="mark" aria-hidden="true">🏐</div><div><strong>排球接發王</strong><span>VOLLEYBALL REACTION</span></div></div>
+  <label class="difficulty">難度 <select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option></select></label>
+</header>
+<div class="hero"><div><h1>掌握時機，完美接球。</h1><p>球到達接球區時，按下對應位置。</p></div><span class="time-mode">45 秒挑戰</span></div>
+<section class="stats" aria-label="遊戲即時數據">
+ <div class="stat accent"><span>目前分數</span><strong id="score">0</strong></div>
+ <div class="stat"><span>剩餘時間</span><strong id="timer">45</strong><span class="time-progress"><i id="timeBar"></i></span></div>
+ <div class="stat"><span>連續接球</span><strong id="combo">0</strong></div>
+ <div class="stat"><span>最高分</span><strong id="best">0</strong></div>
+</section>
+<section class="game" aria-label="排球場">
+<canvas id="court" width="900" height="460" aria-label="三個接球區域，使用鍵盤或下方按鈕接球"></canvas>
+<div class="stage-overlay" id="overlay">
+ <div class="overlay-card">
+ <div class="overlay-icon" aria-hidden="true">🏐</div>
+ <h2 id="overlayTitle">準備好接球了嗎？</h2>
+ <p id="overlayText">留意排球落點，等球進入綠色接球區，再按下對應位置。接得越準，分數越高！</p>
+ <div class="result" id="result" hidden><div><span>分數</span><b id="finalScore">0</b></div><div><span>接球成功</span><b id="finalHits">0</b></div><div><span>最高分</span><b id="finalBest">0</b></div></div>
+ <button class="button" id="start">開始遊戲</button>
+ </div>
+</div>
+</section>
+<div class="controls" aria-label="接球控制">
+ <button class="lane" data-lane="0" disabled><span class="key">A / 1</span> 左側接球</button>
+ <button class="lane" data-lane="1" disabled><span class="key">S / 2</span> 中間接球</button>
+ <button class="lane" data-lane="2" disabled><span class="key">D / 3</span> 右側接球</button>
+</div>
+<div class="feedback" id="feedback" aria-live="polite">選擇難度，即可開始。</div>
+<div class="bottom"><div class="hint">操作：鍵盤 A / S / D、1 / 2 / 3 或點擊球場與按鈕。<br>完美接球 +100 分・普通接球 +60 分<br>接錯或漏接會中斷連擊。</div><button class="secondary" id="restart">重新開始</button></div>
+<footer class="footer"><span>SWP05 網頁小遊戲</span><span id="storageStatus">最高分會自動保存在此瀏覽器</span></footer>
+</main>
+<script>
+'use strict';
+// HTML controls and scoreboard
+const $ = id => document.getElementById(id);
+const canvas = $('court'), ctx = canvas.getContext('2d');
+const lanes = [...document.querySelectorAll('.lane')];
+const W = 900, H = 460, TOTAL = 45;
+const modes = {
+  easy: {speed: 190, gap: 1100, good: 69, perfect: 29},
+  normal: {speed: 245, gap: 880, good: 55, perfect: 23},
+  hard: {speed: 315, gap: 650, good: 46, perfect: 18}
+};
+const KEY = 'swp05-volleyball-best-v1';
+let best = 0, storageOK = true;
+try {best = Math.max(0, Number(localStorage.getItem(KEY)) || 0);}
+catch(e){storageOK = false; $('storageStatus').textContent = '瀏覽器限制儲存，最高分僅保存在本次頁面。';}
+let playing = false, score = 0, combo = 0, hits = 0, misses = 0, perfects = 0;
+let balls = [], startTime = 0, nextSpawn = 0, previous = 0, frame = 0;
+let mode = modes.normal, remaining = TOTAL, flash = [0,0,0], lastLane = -1;
+const xs = [236, 450, 664], hitY = 346;
+const colors = {court:'#d1875d', border:'#ffe5c7', green:'#d0fa80'};
+function updateStats(){
+  $('score').textContent = score; $('combo').textContent = combo;
+  $('best').textContent = best; $('timer').textContent = Math.ceil(remaining);
+  $('timeBar').style.width = remaining / TOTAL * 100 + '%';
+}
+function updateBest(){
+  if(score > best){
+    best = score;
+    if(storageOK) try{localStorage.setItem(KEY, String(best));} catch(e){storageOK = false; $('storageStatus').textContent = '瀏覽器限制儲存，最高分僅保存在本次頁面。';}
+  }
+}
+function feedback(text, good){
+  $('feedback').textContent = text;
+  $('feedback').style.color = good ? '#c9fa64' : '#ffba82';
+}
+function begin(){
+  cancelAnimationFrame(frame);
+  playing = true; score=combo=hits=misses=perfects=0; balls=[]; flash=[0,0,0]; lastLane=-1;
+  remaining=TOTAL; mode = modes[$('difficulty').value] || modes.normal;
+  startTime = previous = performance.now(); nextSpawn = startTime + 250;
+  $('overlay').hidden=true; $('result').hidden=true; $('difficulty').disabled=true;
+  lanes.forEach(b => b.disabled=false);
+  feedback('注意來球！', true); updateStats(); draw(startTime);
+  frame=requestAnimationFrame(tick);
+}
+function end(){
+  playing=false; remaining=0; cancelAnimationFrame(frame);
+  balls=[]; updateBest(); updateStats(); draw(performance.now());
+  $('difficulty').disabled=false; lanes.forEach(b => b.disabled=true);
+  $('overlayTitle').textContent=score>0?'時間到！挑戰完成':'時間到！再試一次';
+  $('overlayText').textContent=hits+' 次成功、'+perfects+' 次完美接球、'+misses+' 次漏接或失誤。';
+  $('finalScore').textContent=score; $('finalHits').textContent=hits; $('finalBest').textContent=best;
+  $('result').hidden=false; $('overlay').hidden=false; $('start').textContent='再玩一次';
+  feedback('本局結束。', true);
+}
+function spawn(){
+  let lane=Math.floor(Math.random()*3);
+  if(lane===lastLane && Math.random()<0.7) lane=(lane+1+Math.floor(Math.random()*2))%3;
+  lastLane=lane; balls.push({lane,y:58,phase:Math.random()*6.28});
+}
+function tick(now){
+  if(!playing) return;
+  remaining=Math.max(0,TOTAL-(now-startTime)/1000);
+  if(remaining<=0){end();return;}
+  const dt=Math.min((now-previous)/1000,.1); previous=now;
+  if(now>=nextSpawn){
+    spawn(); nextSpawn=now+mode.gap*(.9+Math.random()*.2);
+  }
+  for(const b of balls) b.y+=mode.speed*dt;
+  const old=balls.length;
+  balls=balls.filter(b=>b.y<=hitY+mode.good);
+  if(balls.length<old){misses+=old-balls.length;combo=0;feedback('漏接了！注意接球區。',false);}
+  updateStats(); draw(now); frame=requestAnimationFrame(tick);
+}
+function receive(lane){
+  if(!playing)return;
+  const now=performance.now();
+  if(now-startTime>=TOTAL*1000){end();return;}
+  flash[lane]=now+190;
+  lanes[lane].classList.add('pressed');setTimeout(()=>lanes[lane].classList.remove('pressed'),130);
+  const options=balls.filter(b=>b.lane===lane && Math.abs(b.y-hitY)<=mode.good).sort((a,b)=>Math.abs(a.y-hitY)-Math.abs(b.y-hitY));
+  const ball=options[0];
+  if(!ball){misses++;combo=0;feedback('時機不對，再看準球的位置！',false);}
+  else {
+    const perfect=Math.abs(ball.y-hitY)<=mode.perfect;
+    score+=perfect?100:60; hits++; combo++; if(perfect) perfects++;
+    balls=balls.filter(b=>b!==ball);
+    updateBest();feedback(perfect?'完美接球！ +100':'接球成功！ +60',true);
+  }
+  updateStats(); draw(now);
+}
+// Draw the original illustrated volleyball court and animated volleyballs.
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+function line(x1,y1,x2,y2,c,width=2){ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function draw(now){
+  rect(0,0,W,H,'#162630');
+  for(let y=0;y<72;y+=18)rect(0,y,W,9,'#1d3039');
+  rect(39,55,822,390,'#408182');
+  rect(115,55,670,376,colors.court);
+  for(let y=55;y<431;y+=30){rect(115,y,670,2,'#ba7753');}
+  rect(115,55,670,127,'#c2825e');
+  ctx.strokeStyle=colors.border;ctx.lineWidth=4;ctx.strokeRect(115,55,670,376);
+  line(115,184,785,184,colors.border,4);
+  line(115,262,785,262,'#ffe5c769',3);
+  // Net and poles
+  rect(92,80,716,34,'#1e3541b8');
+  for(let x=100;x<808;x+=15)line(x,80,x,114,'#a2b1b782',1);
+  for(let y=86;y<115;y+=7)line(92,y,808,y,'#a2b1b782',1);
+  rect(87,77,726,6,'#f4f0e6');
+  rect(86,72,7,53,'#778a9e');rect(810,72,7,53,'#778a9e');
+  // Three marked receiving zones.
+  for(let i=0;i<3;i++){
+    const x=xs[i]; const active=flash[i]>now;
+    ctx.fillStyle=active?'#d3fa809c':'#d3fa8033';
+    ctx.fillRect(x-87,hitY-mode.good,174,mode.good*2);
+    ctx.strokeStyle=active?'#f5ffd8':colors.green;ctx.lineWidth=active?4:2;
+    ctx.strokeRect(x-87,hitY-mode.good,174,mode.good*2);
+    line(x-87,hitY,x+87,hitY,'#deffaa',3);
+    ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffe9d9';
+    ctx.fillText(['左側','中間','右側'][i],x,419);
+  }
+  ctx.textAlign='center';ctx.font='bold 16px system-ui';ctx.fillStyle='#e7f5cf';ctx.fillText('接 球 區',450,22);
+  for(const b of balls){
+    const x=xs[b.lane], y=b.y, radius=22;
+    ctx.fillStyle='#2b192b43';ctx.beginPath();ctx.ellipse(x+5,y+9,24,12,0,0,Math.PI*2);ctx.fill();
+    ctx.save();ctx.translate(x,y);ctx.rotate(b.phase+y/150);
+    let grad=ctx.createRadialGradient(-7,-8,3,0,0,25);grad.addColorStop(0,'#fffdf2');grad.addColorStop(.63,'#f0e9d4');grad.addColorStop(1,'#e2aa55');
+    ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#744e39';ctx.stroke();
+    ctx.save();ctx.beginPath();ctx.arc(0,0,radius-1,0,Math.PI*2);ctx.clip();
+    for(let j=0;j<3;j++){
+      ctx.save();ctx.rotate(j*Math.PI*2/3);ctx.strokeStyle='#356e93';ctx.lineWidth=5;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-7,-9,-3,-18,4,-24);ctx.stroke();
+      ctx.strokeStyle='#9a743a';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-9,5);ctx.quadraticCurveTo(-18,-2,-20,-10);ctx.stroke();ctx.restore();
+    }
+    ctx.restore();ctx.restore();
+  }
+}
+$('start').addEventListener('click',begin);
+$('restart').addEventListener('click',begin);
+$('difficulty').addEventListener('change',()=>{if(!playing){mode=modes[$('difficulty').value];draw(performance.now());}});
+lanes.forEach(button=>button.addEventListener('click',()=>receive(Number(button.dataset.lane))));
+document.addEventListener('keydown',e=>{
+  if(!playing || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target.tagName==='SELECT') return;
+  let lane=({'a':0,'1':0,'s':1,'2':1,'d':2,'3':2})[e.key.toLowerCase()];
+  if(lane!==undefined){e.preventDefault();receive(lane);}
+});
+canvas.addEventListener('pointerdown',e=>{
+  if(!playing)return;
+  const r=canvas.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W;
+  if(x>=115 && x<=785)receive(x<343?0:x<557?1:2);
+});
+updateStats();draw(performance.now());
+</script>
+</body>
+</html>
